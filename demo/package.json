@@ -1,0 +1,13 @@
+{
+  "name": "maplibre-style-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@maplibre/maplibre-gl-style-spec": "^24.8.5",
+    "maplibre-gl": "^5.24.0"
+  }
+}
