@@ -1,0 +1,11 @@
+// Map build pipeline artifacts
+build_pipeline/artifacts/*
+!build_pipeline/artifacts/.gitkeep
+
+// Map build pipeline data sources
+build_pipeline/data_sources/*
+!build_pipeline\data_sources\topography\.gitkeep
+
+// Python related
+__pycache__/
+*.egg-info/j

@@ -1,0 +1,7 @@
+services:
+  contour-builder:
+    build: .
+    volumes:
+      - ../../data_sources/topography:/input:ro
+      - ../../config:/config:ro
+      - ../../artifacts:/output

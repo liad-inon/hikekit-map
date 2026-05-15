@@ -1,0 +1,132 @@
+{
+  "sources": [
+    {
+      "id": "israel_10m_topography",
+      "path": "/input/ISR_10M_no_ocean.tif",
+      "elevation_unit": "meters",
+      "bounds": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.0205282737366,
+              30.725187540928232
+            ],
+            [
+              34.8934025,
+              30.7022799
+            ],
+            [
+              34.8128588,
+              30.6313104
+            ],
+            [
+              34.6591173,
+              30.572635
+            ],
+            [
+              34.631004095225904,
+              30.48322036969897
+            ],
+            [
+              34.9425675,
+              30.5450724
+            ],
+            [
+              35.0583576,
+              30.6235635
+            ],
+            [
+              35.0205282737366,
+              30.725187540928232
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "output": {
+    "path": "/output/contours.pmtiles",
+    "layer_name": "contours"
+  },
+  "contours": {
+    "base_interval_m": 10,
+    "zoom_intervals": [
+      {
+        "minzoom": 0,
+        "maxzoom": 8,
+        "interval_m": 200
+      },
+      {
+        "minzoom": 9,
+        "maxzoom": 11,
+        "interval_m": 100
+      },
+      {
+        "minzoom": 12,
+        "maxzoom": 13,
+        "interval_m": 50
+      },
+      {
+        "minzoom": 14,
+        "maxzoom": 15,
+        "interval_m": 20
+      },
+      {
+        "minzoom": 16,
+        "maxzoom": 18,
+        "interval_m": 10
+      }
+    ],
+    "nth_line_intervals": [
+      {
+        "nth_line": 10,
+        "interval_m": 100
+      },
+      {
+        "nth_line": 5,
+        "interval_m": 50
+      },
+      {
+        "nth_line": 2,
+        "interval_m": 20
+      },
+      {
+        "nth_line": 1,
+        "interval_m": 10
+      }
+    ]
+  },
+  "geometry": {
+    "simplify": [
+      {
+        "minzoom": 0,
+        "maxzoom": 8,
+        "tolerance_m": 80
+      },
+      {
+        "minzoom": 9,
+        "maxzoom": 11,
+        "tolerance_m": 40
+      },
+      {
+        "minzoom": 12,
+        "maxzoom": 14,
+        "tolerance_m": 15
+      },
+      {
+        "minzoom": 15,
+        "maxzoom": 18,
+        "tolerance_m": 5
+      }
+    ],
+    "smoothing": {
+      "enabled": false,
+      "method": "chaikin",
+      "iterations": 1
+    }
+  },
+  "runtime": {
+    "workers": 4
+  }
+}
