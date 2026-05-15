@@ -12,6 +12,9 @@ const emptyStyle = {
   ],
 };
 
+const pmtilesProtocol = new pmtiles.Protocol();
+maplibregl.addProtocol("pmtiles", pmtilesProtocol.tile);
+
 let currentStatusUpdatedAt = null;
 
 const map = new maplibregl.Map({

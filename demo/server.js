@@ -12,6 +12,7 @@ const stylePath = path.resolve(
   projectRoot,
   process.env.MAPLIBRE_STYLE_PATH || "config/maplibre_style.json",
 );
+const localSourcesMetadataPath = path.resolve(__dirname, ".local-tile-server", "local-sources.json");
 
 const contentTypes = {
   ".html": "text/html; charset=utf-8",
@@ -51,7 +52,10 @@ async function sendStatic(res, fileName) {
 }
 
 async function sendVendor(res, fileName) {
-  const filePath = path.join(__dirname, "node_modules", "maplibre-gl", "dist", fileName);
+  const filePath =
+    fileName === "pmtiles.js"
+      ? path.join(__dirname, "node_modules", "pmtiles", "dist", "pmtiles.js")
+      : path.join(__dirname, "node_modules", "maplibre-gl", "dist", fileName);
   const data = await readFile(filePath);
   send(
     res,
@@ -70,6 +74,19 @@ async function sendStyle(res) {
 
   const styleText = await readFile(stylePath, "utf8");
   send(res, 200, styleText, contentTypes[".json"]);
+}
+
+async function sendLocalSources(res) {
+  if (!existsSync(localSourcesMetadataPath)) {
+    sendJson(res, 200, {
+      config: path.resolve(projectRoot, "config/demo_local_sources.json"),
+      sources: {},
+    });
+    return;
+  }
+
+  const sourcesText = await readFile(localSourcesMetadataPath, "utf8");
+  send(res, 200, sourcesText, contentTypes[".json"]);
 }
 
 async function validateStyleFile() {
@@ -186,6 +203,11 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    if (requestUrl.pathname === "/vendor/pmtiles.js") {
+      await sendVendor(res, "pmtiles.js");
+      return;
+    }
+
     if (requestUrl.pathname === "/style.json") {
       await sendStyle(res);
       return;
@@ -193,6 +215,11 @@ const server = createServer(async (req, res) => {
 
     if (requestUrl.pathname === "/style-status.json") {
       sendJson(res, styleStatus.ok ? 200 : 422, styleStatus);
+      return;
+    }
+
+    if (requestUrl.pathname === "/local-sources.json") {
+      await sendLocalSources(res);
       return;
     }
 
