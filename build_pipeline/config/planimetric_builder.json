@@ -1,0 +1,27 @@
+{
+  "area": {
+    "id": "ramon_crater",
+    "bbox": [
+      34.631004095225904,
+      30.48322036969897,
+      35.0583576,
+      30.725187540928232
+    ]
+  },
+  "source": {
+    "type": "geofabrik",
+    "area": "israel-and-palestine"
+  },
+  "tiles": {
+    "minzoom": 0,
+    "maxzoom": 14
+  },
+  "output": {
+    "path": "/output/planimetric.mbtiles"
+  },
+  "runtime": {
+    "copy_concurrency": 4,
+    "max_parallel_psql": 4,
+    "import_wikidata": true
+  }
+}

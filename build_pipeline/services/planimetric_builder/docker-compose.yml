@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: "${POSTGIS_IMAGE:-openmaptiles/postgis}:${TOOLS_VERSION:-7.2}"
+    shm_size: "${POSTGRES_SHM_SIZE:-512m}"
+    networks:
+      - postgres
+    env_file:
+      - ./openmaptiles_fork/.env
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-openmaptiles}
+      POSTGRES_USER: ${PGUSER:-openmaptiles}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-openmaptiles}
+      PGPORT: ${PGPORT:-5432}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${PGUSER:-openmaptiles} -d ${PGDATABASE:-openmaptiles} -p ${PGPORT:-5432}"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  import-data:
+    image: "openmaptiles/import-data:${TOOLS_VERSION:-7.2}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./openmaptiles_fork/.env
+    networks:
+      - postgres
+
+  planimetric-builder:
+    build:
+      context: .
+      args:
+        TOOLS_VERSION: "${TOOLS_VERSION:-7.2}"
+    depends_on:
+      import-data:
+        condition: service_completed_successfully
+    env_file:
+      - ./openmaptiles_fork/.env
+    environment:
+      PLANIMETRIC_CONFIG: /config/planimetric_builder.json
+    networks:
+      - postgres
+    volumes:
+      - ../../config:/config:ro
+      - ../../artifacts:/output
+
+networks:
+  postgres:
+    driver: bridge
