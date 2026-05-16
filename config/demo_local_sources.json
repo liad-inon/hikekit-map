@@ -1,0 +1,4 @@
+{
+  "contours": "build_pipeline/artifacts/contours.pmtiles",
+  "planimetric": "build_pipeline/artifacts/planimetric.mbtiles"
+}
