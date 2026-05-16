@@ -38,7 +38,7 @@
         "visibility": "visible"
       },
       "paint": {
-        "background-color": "hsl(40, 26%, 93%)"
+        "background-color": "#e4e2dc"
       }
     },
     {
@@ -1322,9 +1322,9 @@
         ],
         "hillshade-illumination-direction": 315,
         "hillshade-illumination-anchor": "map",
-        "hillshade-shadow-color": "#4a3923",
-        "hillshade-highlight-color": "rgba(255, 250, 235, 0.18)",
-        "hillshade-accent-color": "#6d5636"
+        "hillshade-shadow-color": "rgba(0, 0, 0, 0.45)",
+        "hillshade-highlight-color": "rgba(255, 255, 255, 0.12)",
+        "hillshade-accent-color": "rgba(0, 0, 0, 0.18)"
       }
     },
     {
