@@ -16,7 +16,8 @@
     },
     "contours": {
       "type": "vector",
-      "url": "pmtiles://http://localhost:5175/contours.pmtiles"
+      "url": "pmtiles://http://localhost:5175/contours.pmtiles",
+      "maxzoom": 12
     },
     "mapterhorn": {
       "type": "raster-dem",
@@ -38,7 +39,7 @@
         "visibility": "visible"
       },
       "paint": {
-        "background-color": "#e4e2dc"
+        "background-color": "#f2efe9"
       }
     },
     {
@@ -1328,20 +1329,12 @@
       }
     },
     {
-      "id": "contours-minor",
+      "id": "contours-base",
       "type": "line",
       "source": "contours",
       "source-layer": "contours",
-      "filter": [
-        "==",
-        [
-          "get",
-          "nth_line"
-        ],
-        1
-      ],
       "paint": {
-        "line-color": "#9a7b54",
+        "line-color": "#272727",
         "line-opacity": [
           "interpolate",
           [
@@ -1350,12 +1343,12 @@
           [
             "zoom"
           ],
-          12,
-          0,
-          14,
+          9,
           0.35,
+          12,
+          0.4,
           18,
-          0.55
+          0.4
         ],
         "line-width": [
           "interpolate",
@@ -1365,207 +1358,57 @@
           [
             "zoom"
           ],
-          12,
-          0.25,
-          16,
-          0.5,
-          18,
-          0.8
-        ]
-      }
-    },
-    {
-      "id": "contours-20m",
-      "type": "line",
-      "source": "contours",
-      "source-layer": "contours",
-      "filter": [
-        "==",
-        [
-          "get",
-          "nth_line"
-        ],
-        2
-      ],
-      "paint": {
-        "line-color": "#8a6a45",
-        "line-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          10,
-          0,
-          13,
+          9,
           0.45,
-          18,
-          0.65
-        ],
-        "line-width": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          10,
-          0.35,
           14,
-          0.7,
+          0.6,
           18,
-          1
-        ]
+          0.6
+        ],
+        "line-blur": 0.4
       }
     },
     {
-      "id": "contours-50m",
+      "id": "contours-index",
       "type": "line",
       "source": "contours",
       "source-layer": "contours",
       "filter": [
-        "==",
+        "match",
         [
           "get",
           "nth_line"
         ],
-        5
-      ],
-      "paint": {
-        "line-color": "#735536",
-        "line-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          8,
-          0.35,
-          12,
-          0.65,
-          18,
-          0.8
-        ],
-        "line-width": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          8,
-          0.55,
-          13,
-          1,
-          18,
-          1.4
-        ]
-      }
-    },
-    {
-      "id": "contours-100m",
-      "type": "line",
-      "source": "contours",
-      "source-layer": "contours",
-      "filter": [
-        "==",
         [
-          "get",
-          "nth_line"
+          5,
+          10
         ],
-        10
+        true,
+        false
       ],
       "paint": {
-        "line-color": "#5e4228",
+        "line-color": "#1f1f1f",
         "line-opacity": [
-          "interpolate",
-          [
-            "linear"
-          ],
+          "step",
           [
             "zoom"
           ],
-          6,
           0.45,
           12,
-          0.75,
-          18,
-          0.9
+          0.5
         ],
         "line-width": [
-          "interpolate",
-          [
-            "linear"
-          ],
+          "step",
           [
             "zoom"
           ],
-          6,
-          0.7,
+          0.66,
           12,
-          1.25,
-          18,
-          1.8
-        ]
-      }
-    },
-    {
-      "id": "contour-labels",
-      "type": "symbol",
-      "source": "contours",
-      "source-layer": "contours",
-      "minzoom": 12,
-      "filter": [
-        ">=",
-        [
-          "get",
-          "nth_line"
+          0.78
         ],
-        5
-      ],
-      "layout": {
-        "symbol-placement": "line",
-        "text-field": [
-          "concat",
-          [
-            "to-string",
-            [
-              "get",
-              "height"
-            ]
-          ],
-          " m"
-        ],
-        "text-font": [
-          "Noto Sans Regular"
-        ],
-        "text-size": [
-          "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
-          12,
-          10,
-          16,
-          12
-        ],
-        "text-padding": 4,
-        "text-rotation-alignment": "map"
+        "line-blur": 0.4
       },
-      "paint": {
-        "text-color": "#5e4228",
-        "text-halo-color": "rgba(255, 255, 255, 0.85)",
-        "text-halo-width": 1.2
-      }
+      "minzoom": 9
     },
     {
       "id": "Landcover outline",
@@ -10631,6 +10474,70 @@
           1
         ]
       ]
+    },
+    {
+      "id": "contour-labels",
+      "type": "symbol",
+      "source": "contours",
+      "source-layer": "contours",
+      "minzoom": 13,
+      "filter": [
+        ">=",
+        [
+          "get",
+          "nth_line"
+        ],
+        5
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": [
+          "to-string",
+          [
+            "get",
+            "height"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          8,
+          15,
+          11
+        ],
+        "text-padding": 4,
+        "text-rotation-alignment": "map",
+        "symbol-spacing": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          13,
+          200,
+          14,
+          400,
+          16,
+          500
+        ],
+        "text-max-angle": 60
+      },
+      "paint": {
+        "text-color": "#1f1f1f",
+        "text-halo-color": "rgba(255, 255, 255, 0.85)",
+        "text-halo-width": 1.2
+      }
     },
     {
       "id": "River labels",
