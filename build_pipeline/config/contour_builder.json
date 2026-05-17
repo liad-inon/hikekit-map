@@ -53,12 +53,7 @@
     "base_interval_m": 10,
     "zoom_intervals": [
       {
-        "minzoom": 0,
-        "maxzoom": 8,
-        "interval_m": 200
-      },
-      {
-        "minzoom": 9,
+        "minzoom": 8,
         "maxzoom": 10,
         "interval_m": 100
       },
